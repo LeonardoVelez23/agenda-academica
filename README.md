@@ -49,16 +49,16 @@ Comprobado contra el proyecto real con `tool/probar_reglas.py` (cuentas A y B):
 
 ## 5. Pruebas y evidencias (resultado real, emulador Pixel 4, Android)
 
-| Prueba | Esperado | Resultado real | Evidencia |
-|---|---|---|---|
-| Crear una tarea con la cuenta A | Se guarda y aparece en su listado | ✅ Aparece en el listado y en Firestore | `05`, `07` |
-| Consultar desde la cuenta B | No accede a las tareas de A | ✅ Las reglas devuelven 403 (lectura, consulta, edición y borrado) | tabla 3 |
-| Enviar un título vacío | Rechaza con mensaje claro | ✅ «El título no puede estar vacío.» (y 403 en el servidor) | `04` |
-| Activar modo avión | Avisa sin cerrarse y permite guardar | ✅ Aviso rojo, la tarea se guarda con «Sin sincronizar» | `05` |
-| Recuperar la conexión | Sincroniza con la base de datos | ✅ Desaparece «Sin sincronizar»; la tarea está en el servidor | `07` |
-| Cerrar y abrir la app | Recupera las tareas | ✅ Reabierta **sin red**, muestra la tarea y el cambio pendiente | `06` |
+| Prueba | Esperado | Resultado real |
+|---|---|---|
+| Crear una tarea con la cuenta A | Se guarda y aparece en su listado | ✅ Aparece en el listado y en Firestore |
+| Consultar desde la cuenta B | No accede a las tareas de A | ✅ B ve su lista vacía; las reglas devuelven 403 (lectura, consulta, edición y borrado) |
+| Enviar un título vacío | Rechaza con mensaje claro | ✅ «El título no puede estar vacío.» (y 403 en el servidor) |
+| Activar modo avión | Avisa sin cerrarse y permite guardar | ✅ Aviso rojo; se crea una tarea y se completa otra, ambas con «Sin sincronizar» (2 cambios pendientes) |
+| Recuperar la conexión | Sincroniza con la base de datos | ✅ Desaparece «Sin sincronizar»; la tarea está en el servidor |
+| Cerrar y abrir la app | Recupera las tareas | ✅ Reabierta **sin red**, muestra la tarea y el cambio pendiente |
 
-Capturas en `docs/evidencias/`. Pruebas automáticas: `flutter test` (31 pruebas: validaciones, casos de uso, ViewModels, modelo de Firestore, redirección y widgets de listado/formulario).
+Las capturas están en la presentación (muestran los correos de las cuentas de prueba, por eso no se suben al repositorio). Pruebas automáticas: `flutter test` (31 pruebas: validaciones, casos de uso, ViewModels, modelo de Firestore, redirección y widgets de listado/formulario).
 
 ## 6. Reflexión
 
