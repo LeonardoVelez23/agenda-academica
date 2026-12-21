@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Agenda académica: cada estudiante solo lee y escribe sus propias tareas.
+// Ocultar botones en la app no protege los datos; estas reglas sí.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function esPropietario(data) {
+      return autenticado() && data.propietario == request.auth.uid;
+    }
+
+    // Campos permitidos y sus tipos (rechaza título vacío o solo espacios).
+    function tareaValida(data) {
+      return data.keys().hasOnly(['propietario', 'titulo', 'estado', 'fechaLimite', 'creadaEn', 'actualizadaEn'])
+        && data.keys().hasAll(['propietario', 'titulo', 'estado', 'fechaLimite', 'creadaEn', 'actualizadaEn'])
+        && data.titulo is string
+        && data.titulo.size() <= 120
+        && data.titulo.matches('.*\\S.*')
+        && data.estado in ['pendiente', 'completa']
+        && data.fechaLimite is timestamp
+        && data.creadaEn is timestamp
+        && data.actualizadaEn is timestamp;
+    }
+
+    match /tareas/{tareaId} {
+      allow read: if esPropietario(resource.data);
+      allow create: if esPropietario(request.resource.data)
+        && tareaValida(request.resource.data);
+      allow update: if esPropietario(resource.data)
+        && esPropietario(request.resource.data)
+        && tareaValida(request.resource.data)
+        && request.resource.data.creadaEn == resource.data.creadaEn;
+      allow delete: if esPropietario(resource.data);
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

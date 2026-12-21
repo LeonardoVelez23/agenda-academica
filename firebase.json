@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "agenda-academica-122031568",
+          "appId": "1:811267251542:android:9d69687dd0f2b709eecaf7",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "agenda-academica-122031568",
+          "configurations": {
+            "android": "1:811267251542:android:9d69687dd0f2b709eecaf7",
+            "ios": "1:811267251542:ios:d93e3633c5b29eb5eecaf7"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true
+    }
+  }
+}

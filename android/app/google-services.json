@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "811267251542",
+    "project_id": "agenda-academica-122031568",
+    "storage_bucket": "agenda-academica-122031568.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:811267251542:android:9d69687dd0f2b709eecaf7",
+        "android_client_info": {
+          "package_name": "com.agendaacademica.agenda_academica"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbYrhCvaTvDeQXDJKSZiWTokG_1Hwni7w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
